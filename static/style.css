@@ -1,0 +1,308 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #000000;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho */
+
+.topo-site {
+    background-color: #0a5e08;
+    padding: 15px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Logo GreenFrost */
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-imagem {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* Menu de navegação */
+
+.menu-navegacao {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.link-menu {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 5px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.link-menu:hover,
+.link-menu:focus {
+    color: #0a5e08;
+    background-color: #a3e635;
+    outline: none;
+}
+
+/* Controle de tamanho da fonte */
+
+.controle-fonte {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.controle-fonte button {
+    background-color: #ffffff;
+    color: #0a5e08;
+    border: 2px solid #ffffff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.controle-fonte button:hover {
+    background-color: #a3e635;
+}
+
+.controle-fonte button:focus-visible {
+    outline: 3px solid #a3e635;
+    outline-offset: 2px;
+}
+
+.controle-fonte button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.status-fonte {
+    color: #ffffff;
+    font-size: 0.875rem;
+    min-width: 45px;
+}
+
+/* Apresentação */
+
+.apresentacao {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 6px solid #0a5e08;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.titulo-apresentacao {
+    font-size: 1.5rem;
+    color: #0a5e08;
+    margin-bottom: 12px;
+}
+
+.texto-apresentacao {
+    font-size: 1rem;
+    color: #334155;
+    line-height: 1.7;
+}
+
+/* Dashboard */
+
+.subtitulo-central {
+    text-align: center;
+    color: #253852;
+    font-size: 1.25rem;
+    margin: 30px 0 20px 0;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.card-dados {
+    background-color: #ffffff;
+    border: 2px solid #0a5e08;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.titulo-secao {
+    font-size: 1.375rem;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.rotulo-dado {
+    font-size: 1rem;
+    color: #475569;
+    margin: 8px 0;
+    text-align: left;
+}
+
+.valor-num {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.origem-txt,
+.origemtxt {
+    color: #1e293b;
+    font-weight: normal;
+}
+
+/* Calculadoras */
+
+.secao-calculadora {
+    background-color: #c8f7c5;
+    padding: 30px 20px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.secao-calculadora .titulo-calculadora,
+.secao-calculadora .titulocalculadora {
+    background-color: #00c66b;
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.375rem;
+    margin-bottom: 20px;
+}
+
+.caixa {
+    background-color: white;
+    padding: 15px;
+    margin: 15px auto;
+    max-width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.caixa label {
+    display: block;
+    font-size: 1rem;
+    color: #1e293b;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.caixa input {
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.secao-calculadora button {
+    padding: 12px 30px;
+    background-color: #00b85a;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.secao-calculadora button:hover {
+    background-color: #009e4d;
+}
+
+.secao-calculadora button:active {
+    transform: scale(0.98);
+}
+
+/* Resultados */
+
+.bloco-resultado {
+    margin-top: 15px;
+    font-size: 1.125rem;
+    font-weight: bold;
+    color: #064e3b;
+    background-color: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    display: inline-block;
+    min-width: 250px;
+    max-width: 100%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Rodapé */
+
+.rodape {
+    background-color: #0f172a;
+    color: #64748b;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.rodape-texto {
+    font-size: 0.875rem;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo-imagem {
+        width: 150px;
+    }
+
+    .grid-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .bloco-resultado {
+        min-width: 0;
+        width: 100%;
+    }
+}
