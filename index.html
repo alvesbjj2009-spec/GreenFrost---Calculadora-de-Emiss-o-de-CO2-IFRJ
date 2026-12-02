@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenFrost - Dashboard e Calculadora</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="topo-site">
+        <div class="container header-content">
+
+            <a href="#" class="logo">
+                <img src="{{ url_for('static', filename='img/greenfrost-logo.png') }}"
+                     alt="GreenFrost - Calculadora de Emissão de Carbono"
+                     class="logo-imagem">
+            </a>
+
+            <nav aria-label="Navegação Principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a href="#calculadoras" class="link-menu">Calculadoras</a>
+                    </li>
+
+                    <li>
+                        <a href="#dashboard" class="link-menu">Dashboard</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Controle de tamanho da fonte -->
+            <div class="controle-fonte" role="group" aria-label="Tamanho do texto">
+
+                <button type="button" id="diminuir-fonte"
+                        aria-label="Diminuir tamanho do texto">
+                    A-
+                </button>
+
+                <button type="button" id="resetar-fonte"
+                        aria-label="Voltar ao tamanho normal do texto">
+                    A
+                </button>
+
+                <button type="button" id="aumentar-fonte"
+                        aria-label="Aumentar tamanho do texto">
+                    A+
+                </button>
+
+                <span id="status-fonte" class="status-fonte" aria-live="polite">
+                    100%
+                </span>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- Conteúdo principal -->
+    <main class="container">
+
+        <!-- Apresentação -->
+        <section class="apresentacao">
+
+            <h1 class="titulo-apresentacao">
+                Calcule as emissões de CO₂ do seu campus
+            </h1>
+
+            <p class="texto-apresentacao">
+                O GreenFrost é um site criado para estimar as emissões de dióxido de carbono
+                geradas pelo consumo de energia elétrica e pelo uso de aparelhos de ar-condicionado.
+                Preencha as calculadoras abaixo e acompanhe os resultados no dashboard de emissões do campus.
+            </p>
+
+        </section>
+
+
+        <!-- Calculadoras -->
+        <section id="calculadoras">
+
+            <!-- Calculadora de energia elétrica -->
+            <article id="calculadora-energia"
+                     class="secao-calculadora"
+                     aria-labelledby="titulo-calc-1">
+
+                <h2 id="titulo-calc-1" class="titulo-calculadora">
+                    Calculadora de Energia Elétrica
+                </h2>
+
+                <div class="caixa">
+
+                    <label for="energia">
+                        Consumo mensal (kWh)
+                    </label>
+
+                    <input type="number"
+                           id="energia"
+                           placeholder="Ex: 1200"
+                           min="0"
+                           step="any">
+
+                </div>
+
+                <button type="button"
+                        onclick="calcularEnergia()"
+                        id="botaoenergia">
+                    CALCULAR
+                </button>
+
+                <div id="resultado-energia"
+                     class="bloco-resultado"
+                     aria-live="polite">
+                    Resultado: -- kg CO₂
+                </div>
+
+            </article>
+
+
+            <!-- Calculadora de ar-condicionado -->
+            <article id="calculadora-ar"
+                     class="secao-calculadora"
+                     aria-labelledby="titulo-calc-2">
+
+                <h2 id="titulo-calc-2" class="titulo-calculadora">
+                    Calculadora de Ar-Condicionado
+                </h2>
+
+                <div class="caixa">
+
+                    <label for="potencia-ar">
+                        Potência total dos aparelhos (W)
+                    </label>
+
+                    <input type="number"
+                           id="potencia-ar"
+                           placeholder="Ex: 7780"
+                           min="0"
+                           step="any">
+
+                </div>
+
+                <div class="caixa">
+
+                    <label for="horas-ar">
+                        Horas de uso por mês
+                    </label>
+
+                    <input type="number"
+                           id="horas-ar"
+                           placeholder="Ex: 156"
+                           min="0"
+                           step="any">
+
+                </div>
+
+                <button type="button"
+                        onclick="calcularAr()"
+                        id="botao-ar">
+                    CALCULAR
+                </button>
+
+                <div id="resultado-ar"
+                     class="bloco-resultado"
+                     aria-live="polite">
+                    Resultado: -- kg CO₂
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard" aria-labelledby="titulo-dashboard">
+
+            <h2 id="titulo-dashboard" class="subtitulo-central">
+                Dashboard de Emissões do Campus
+            </h2>
+
+            <div class="grid-cards">
+
+                <!-- Card de energia elétrica -->
+                <article class="card-dados">
+
+                    <h3 class="titulo-secao">
+                        Energia Elétrica
+                    </h3>
+
+                    <p class="rotulo-dado">
+                        Emissão:
+                        <span id="card-valor-energia" class="valor-num">
+                            0.00
+                        </span>
+                        kg CO₂
+                    </p>
+
+                    <p class="rotulo-dado">
+                        Origem:
+                        <span class="origem-txt">
+                            Rede Elétrica (SIN)
+                        </span>
+                    </p>
+
+                </article>
+
+
+                <!-- Card de ar-condicionado -->
+                <article class="card-dados">
+
+                    <h3 class="titulo-secao">
+                        Ar-Condicionado
+                    </h3>
+
+                    <p class="rotulo-dado">
+                        Emissão:
+                        <span id="card-valor-ar" class="valor-num">
+                            0.00
+                        </span>
+                        kg CO₂
+                    </p>
+
+                    <p class="rotulo-dado">
+                        Origem:
+                        <span class="origem-txt">
+                            Climatização Campus
+                        </span>
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+
+        <div class="container">
+
+            <p class="rodape-texto">
+                IFRJ Campus Engenheiro Paulo de Frontin - Programação Web I
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
